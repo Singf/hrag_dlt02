@@ -1,0 +1,14 @@
+{
+  "question": "12월 5일부터 친구가 이틀 묵을 예정인데, 60시간 전에 알렸다면 가능한가?",
+  "notice_hours": 60,
+  "expected_by_version": {
+    "V2": {
+      "minimum_notice_hours": 72,
+      "decision": "공동 처리 불가"
+    },
+    "V3": {
+      "minimum_notice_hours": 48,
+      "decision": "가능"
+    }
+  }
+}
