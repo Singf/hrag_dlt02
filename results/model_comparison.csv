@@ -1,0 +1,6 @@
+model,configuration,dev_v3_correct_of_150,noise_v3_correct_of_90,weight_gib,latency_p50_s_concurrency_8,latency_p95_s_concurrency_8
+Qwen3 32B AWQ,baseline + R3,95,63,18.2,67,95
+Gemma 12B QAT,without R3,87,67,8.3,26,39
+Gemma 12B QAT,with R3,98,67,8.3,26,39
+Qwen3 4B,base + R3,63,43,7.6,25,39
+Qwen3 4B,distilled,95,57,7.6,16,24
