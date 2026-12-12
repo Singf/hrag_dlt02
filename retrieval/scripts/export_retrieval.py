@@ -1,4 +1,4 @@
-"""질문 세트 전체의 검색 결과 · 판정 메모 · 프롬프트를 파일로 만든다 (B · C에게 넘기는 산출물).
+"""질문 세트 전체의 검색 결과 · 판정 메모 · 프롬프트를 파일로 만든다.
 
     python -m scripts.export_retrieval --questions <파일> --name dev50          # 코랩에서 bge-m3 켜고 실행 권장
     python -m scripts.export_retrieval --questions <키트>/01_공개_배포평가셋_100문항.jsonl --name public100
@@ -7,7 +7,7 @@
 결과 : results/retrieval_<name>_<doc>.jsonl  한 줄 = 한 질문
   id · question(원문) · query(검색용 정리) · version · brief(판정 메모 dict) · brief_text
   hits[page, title, articles, tables, rows, why, text] · messages(그대로 모델에 넣는 대화) · prompt_chars
-B는 messages 를 vLLM chat 에 그대로 넣으면 된다. 같은 파일을 모든 모델 실험(E0~E3)에 재사용하면
+messages를 vLLM chat 에 그대로 넣으면 된다. 같은 파일을 모든 모델 실험(E0~E3)에 재사용하면
 검색이 고정되어 '모델 차이'만 비교된다.
 """
 from __future__ import annotations

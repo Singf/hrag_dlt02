@@ -26,7 +26,7 @@ G = {}
 for g in args.gold:
     G.update({r["문항번호"]: r for r in csv.DictReader(open(g, encoding="utf-8-sig"))})
 V3LBL = {}
-for f in glob.glob(f"{W}/data/판본_A규칙v3_*.jsonl"):
+for f in glob.glob(f"{W}/data/판본_규칙v3_*.jsonl"):
     if "train800" not in f:
         V3LBL.update({json.loads(l)["문항번호"]: json.loads(l)["판본"] for l in open(f, encoding="utf-8")})
 CHANGED = {q for q, v in V3LBL.items() if q in G and v != G[q]["적용_판본"]}

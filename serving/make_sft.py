@@ -1,7 +1,7 @@
 # 교사 답(run_all 결과)을 증류(LoRA SFT)용 대화 파일로 바꾼다. 학생이 실제로 받을 입력과 똑같이 run_all 함수로 만든다
 # 사용: python make_sft.py <교사 결과.jsonl> <교사 모델ID> <질문.jsonl> <검색결과.jsonl> <판본.jsonl> <지시문.txt> <출력.jsonl> [남길 문항번호 목록.txt]
 #   예: python make_sft.py results/results_TEACHp3_860_V3.jsonl gemma4-31b-qat data/문항_train860_V3.jsonl \
-#         data/검색결과_train860_V3.jsonl data/판본_train860_V3.jsonl p3_V3.txt data/sft_V3.jsonl C가_고른_문항.txt
+#         data/검색결과_train860_V3.jsonl data/판본_train860_V3.jsonl p3_V3.txt data/sft_V3.jsonl ../distill/문항_V3.txt
 #   끝까지 쓴(stop) 답 중 JSON이 맞는 것만 쓴다. 목록 파일을 주면 그 문항만(한 줄에 문항번호 하나)
 import json, sys
 import run_all as R

@@ -1,5 +1,5 @@
-# A의 검색 결과 파일(retrieval_*.jsonl)에서 run_all이 읽는 질문 파일(문항번호, 질문)을 만든다
-# 사용: python make_questions.py <A 파일> <질문 파일 출력>
+# 검색 결과 파일(retrieval_*.jsonl)에서 run_all이 읽는 질문 파일(문항번호, 질문)을 만든다
+# 사용: python make_questions.py <검색 결과 파일> <질문 파일 출력>
 import json, sys
 src, out = sys.argv[1:3]
 n = 0

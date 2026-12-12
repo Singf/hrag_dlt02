@@ -34,7 +34,7 @@ MODELS = {
     "kanana2-3b": [["--trust-remote-code"]],
     "gemma4-31b-qat": [[]],
     "qwen3.8-27b-awq": [["--language-model-only"], []],
-    # 11/19 소형 A군 (kanana2-3b는 위에 있음). 비전·오디오 인코더를 빼고 띄우고, 안 되면 그대로 띄운다
+    # 11/19 소형 모델군 (kanana2-3b는 위에 있음). 비전·오디오 인코더를 빼고 띄우고, 안 되면 그대로 띄운다
     "qwen3-4b-instruct-2507": [[]],
     "qwen3.5-4b": [["--language-model-only"], []],
     "gemma4-e4b": [["--language-model-only"], []],
@@ -163,7 +163,7 @@ def build_schema(opt):
 
 
 def version_line(v):
-    """A 규칙 판본(make_version.py 한 줄)을 모델에게 알리는 줄"""
+    """규칙 기반 판본(make_version.py 한 줄)을 모델에게 알리는 줄"""
     if v.get("규칙_표기") == "규정 범위 밖":
         return '[판본] 사건일이 최초 시행일(표 53) 전이다. 적용_판본은 "해당 없음"이다.'
     if v["판본"] == "해당 없음":
@@ -179,9 +179,9 @@ def format_user(question, chunks, memo=None, version=None):
     else:
         body = "(없음)"
     parts = [f"[규약 조각]\n{body}"]
-    if memo:  # A 판정 메모(T2 + 메모 조건)
+    if memo:  # 판정 메모(T2 + 메모 조건)
         parts.append(memo)
-    if version:  # A 규칙 판본(판본 고정 조건)
+    if version:  # 규칙 기반 판본(판본 고정 조건)
         parts.append(version_line(version))
     parts.append(f"[질문]\n{question}")
     return "\n\n".join(parts)
@@ -319,8 +319,8 @@ def main():
     ap.add_argument("--models", help="쉼표로 구분한 모델ID. 기본은 전부")
     ap.add_argument("--limit", type=int, help="앞에서부터 N문항만")
     ap.add_argument("--max-tokens", type=int, default=1536)
-    ap.add_argument("--use-memo", action="store_true", help="검색 결과의 '메모'(A 판정 메모)를 붙인다")
-    ap.add_argument("--version-file", help="A 규칙 판본 파일(make_version.py 출력). 주면 적용_판본을 고정")
+    ap.add_argument("--use-memo", action="store_true", help="검색 결과의 '메모'(판정 메모)를 붙인다")
+    ap.add_argument("--version-file", help="규칙 기반 판본 파일(make_version.py 출력). 주면 적용_판본을 고정")
     ap.add_argument("--concurrency", type=int, default=1, help="동시 요청 수. 1이 아니면 응답 시간은 지표로 쓰지 않는다")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--startup-timeout", type=int, default=1200)

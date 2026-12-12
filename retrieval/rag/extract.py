@@ -1,4 +1,4 @@
-"""A-1 · A-2 · A-3 : 규약집 PDF → 쪽 단위 조각 + 표 행 문장.
+"""규약집 PDF → 쪽 단위 조각 + 표 행 문장.
 
     python -m rag.extract --doc V2
     python -m rag.extract --doc V2 --pdf "<다른 경로>.pdf"

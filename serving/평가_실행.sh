@@ -1,4 +1,4 @@
-# 평가 실행기: 모델 받기 → A 검색 + 판정 메모 + 판본 고정(T2MR) 조건으로 돌리기 → 채점 → 선택적으로 모델 지우기
+# 평가 실행기: 모델 받기 → 검색 + 판정 메모 + 판본 고정(T2MR) 조건으로 돌리기 → 채점 → 선택적으로 모델 지우기
 # 사용: bash 평가_실행.sh <모델ID> <HF 저장소 또는 -> <조건>
 #   조건: v2p3 = T2MRp3_150 · T2MRp3_N90        (V2 문서, p3 지시문, 예시 2개)
 #         v3p3 = T2MRp3_V3_150 · _N90 · _F30     (V3 문서, p3_V3)
@@ -30,20 +30,20 @@ P3V2="--examples 예시_p3.json --system-file p3_V2.txt"
 P3V3="--examples 예시_p3.json --system-file p3_V3.txt --options options_v3.json"
 if [ -s data/검색결과_T2v3_150.jsonl ]; then V3=V3; R3=T2v3; RV3=a-g3-bge; else V3=V3bm; R3=T2v3bm; RV3=a-g3.0-bm25; fi
 if [ $C = v2p3 ] || [ $C = 모두 ]; then
-  run T2MRp3_150 개발문항_150 검색결과_T2_150 a-g2.2-bge dev150v2 --version-file data/판본_A규칙_150.jsonl $P3V2
-  run T2MRp3_N90 잡음문항_90 검색결과_T2_잡음_90 a-g2.2-bge noise90 --version-file data/판본_A규칙_잡음_90.jsonl $P3V2
+  run T2MRp3_150 개발문항_150 검색결과_T2_150 a-g2.2-bge dev150v2 --version-file data/판본_규칙_150.jsonl $P3V2
+  run T2MRp3_N90 잡음문항_90 검색결과_T2_잡음_90 a-g2.2-bge noise90 --version-file data/판본_규칙_잡음_90.jsonl $P3V2
 fi
 if [ $C = v3p3 ] || [ $C = 모두 ]; then
-  run T2MRp3_${V3}_150 개발문항_150 검색결과_${R3}_150 $RV3 dev150v2 --version-file data/판본_A규칙v3_150.jsonl $P3V3
-  run T2MRp3_${V3}_N90 잡음문항_90 검색결과_${R3}_잡음_90 $RV3 noise90 --version-file data/판본_A규칙v3_잡음_90.jsonl $P3V3
-  run T2MRp3_${V3}_F30 형식문항_30 검색결과_${R3}_형식_30 $RV3 f30 --version-file data/판본_A규칙v3_형식_30.jsonl $P3V3 --max-tokens 2048
+  run T2MRp3_${V3}_150 개발문항_150 검색결과_${R3}_150 $RV3 dev150v2 --version-file data/판본_규칙v3_150.jsonl $P3V3
+  run T2MRp3_${V3}_N90 잡음문항_90 검색결과_${R3}_잡음_90 $RV3 noise90 --version-file data/판본_규칙v3_잡음_90.jsonl $P3V3
+  run T2MRp3_${V3}_F30 형식문항_30 검색결과_${R3}_형식_30 $RV3 f30 --version-file data/판본_규칙v3_형식_30.jsonl $P3V3 --max-tokens 2048
 fi
 if [ $C = v2p2 ]; then
-  run T2MR_150 개발문항_150 검색결과_T2_150 a-g2.2-bge dev150v2 --version-file data/판본_A규칙_150.jsonl $P2
-  run T2MR_N90 잡음문항_90 검색결과_T2_잡음_90 a-g2.2-bge noise90 --version-file data/판본_A규칙_잡음_90.jsonl $P2
+  run T2MR_150 개발문항_150 검색결과_T2_150 a-g2.2-bge dev150v2 --version-file data/판본_규칙_150.jsonl $P2
+  run T2MR_N90 잡음문항_90 검색결과_T2_잡음_90 a-g2.2-bge noise90 --version-file data/판본_규칙_잡음_90.jsonl $P2
 fi
 if [ $C = 점검 ]; then
-  run CHECK5 점검문항_5 검색결과_T2_150 a-g2.2-bge check5 --version-file data/판본_A규칙_150.jsonl $P2 --concurrency 1
+  run CHECK5 점검문항_5 검색결과_T2_150 a-g2.2-bge check5 --version-file data/판본_규칙_150.jsonl $P2 --concurrency 1
 fi
 [ "$KEEP" != 0 ] || [ "$REPO" = - ] || rm -rf "$M_DIR/$MID"
 if [ "$C" != v3p3 ]; then

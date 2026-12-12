@@ -1,11 +1,11 @@
-"""입력 프롬프트 토큰 수만 잰다 (C 지시 3-4 : 가장 긴 공개 5문항이 --max-model-len 16384 안에 드는지).
+"""입력 프롬프트 토큰 수만 잰다 (가장 긴 공개 5문항이 --max-model-len 16384 안에 드는지).
 
     python -m scripts.count_tokens --questions <01_공개_배포평가셋_100문항.jsonl> \
         --ids PUB-086 PUB-093 PUB-091 PUB-075 PUB-028 --models Qwen/Qwen3-4B-AWQ Qwen/Qwen3-32B-AWQ
 
 - 입력 = export_retrieval 과 같은 방식 (시스템 지시문 + 고정 조각 포함 hits + 판정 메모 + 질문 원문), chat template 적용
-- 출력은 숫자만 (문항 내용 · 검색 결과는 찍지 않는다. 공개 100은 동결 전 결과를 보지 않는다는 팀 결정)
-- 시스템 지시문은 A의 기본값(rag/prompt.py). B의 run_all 지시문은 길이가 다르므로 그 차이만큼 더하거나 뺀다
+- 출력은 숫자만 (문항 내용 · 검색 결과는 찍지 않는다. 공개 100은 동결 전 결과를 보지 않는다는 평가 원칙)
+- 시스템 지시문은 검색 모듈의 기본값(rag/prompt.py). run_all 지시문은 길이가 다르므로 그 차이만큼 더하거나 뺀다
 """
 from __future__ import annotations
 

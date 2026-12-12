@@ -1,4 +1,4 @@
-"""A-6 : 기준일 · 판본 규칙 (v2).
+"""기준일 · 판본 규칙 (v2).
 
 항목 파악(표 07) → 기준일 종류 → 질문 속 날짜마다 '무슨 날짜인지(역할)' → 기준일에 맞는 날짜 고르기
 → 부칙 제1조 시행 구간과 비교. 맞는 날짜가 없으면 '추가 확인'(제8조).
@@ -250,7 +250,7 @@ def detect_items(text: str, items: list[dict]) -> list[tuple[dict, int]]:
         if any(_kw(w, text) for w in it.get("none", [])):   # 바뀌지 않은 하위 규정을 묻는 말
             continue
         # none_soft : 다과 · 소모품 · 택시비처럼 판본 무관한 비용. 단 판정을 가르는 조건(decisive, 예 : 고지 · 합의가
-        # 아직 · 없이)이 열려 있으면 비용을 함께 물어도 그 항목이다 (S0515 · S0657 · S0658 · S0680, C 11.20)
+        # 아직 · 없이)이 열려 있으면 비용을 함께 물어도 그 항목이다 (S0515 · S0657 · S0658 · S0680, 11.20)
         if (any(_kw(w, text) for w in it.get("none_soft", []))
                 and not any(_kw(w, text) for w in it.get("decisive", []))):
             continue
@@ -276,7 +276,7 @@ def version_of(d: date, versions: list[dict]) -> str | None:
 
 def doc_rules(cfg: dict, doc: str | None) -> tuple[str, list[dict], dict, dict]:
     """(문서 이름, 그 문서가 아는 판본 구간, 규칙 표 쪽, 항목 → 대조표 쪽). doc 이 없으면 가장 최근 문서."""
-    # 문서를 안 주면 : 환경 변수 RAG_DOC (C의 eval_version.py를 고치지 않고 V3 정답지 채점 : RAG_DOC=V3) → 설정 default_doc(V2)
+    # 문서를 안 주면 : 환경 변수 RAG_DOC (eval_version.py를 고치지 않고 V3 정답지 채점 : RAG_DOC=V3) → 설정 default_doc(V2)
     doc = doc or os.environ.get("RAG_DOC") or cfg.get("default_doc") or list(cfg["docs"])[-1]
     d = cfg["docs"].get(doc, {})
     known = d.get("versions")
@@ -400,7 +400,7 @@ def _decide_item(question: str, it: dict, dates: list[dict], versions: list[dict
 
 
 def decide(question: str, cfg: dict | None = None, doc: str | None = None) -> dict:
-    """판본 판정. label = 적용_판본 칸에 쓸 팀 표기(V1 · V2 · 해당 없음 · 미정), label_raw = 규칙 원래 값
+    """판본 판정. label = 적용_판본 칸에 쓸 채점 표기(V1 · V2 · 해당 없음 · 미정), label_raw = 규칙 원래 값
     ('추가 확인' · '규정 범위 밖' 포함), team_label = label 과 같음(11.19 이전 이름, 호환용). 규칙 버전 g3.3 (개발 문항과 다른 표현도 잡음 : 손님 · 오다 · 있다 가다 · 시간대 · 밤 근무 · 패키지, 열린 고지 · 합의면 비용 질문도 그 항목, 띄어쓰기 무시 키워드, V3 새 항목은 판정을 가르는 수치로 잡음, V2 판정은 g2.2와 같음)."""
     cfg = cfg or load_config()
     res = _decide(question, cfg, doc)
@@ -424,7 +424,7 @@ def _decide(question: str, cfg: dict, doc: str | None) -> dict:
            "basis_date": None, "applied_version": None, "status": None, "reason": "", "pages": [], "by_item": []}
     # label : 답변의 '적용 판본' 칸에 쓸 말 (V1 · V2 · 해당 없음 · 추가 확인 · 규정 범위 밖)
 
-    if not found:   # 개정 항목이 아님 : 판본 '해당 없음'(팀 정답 표기). 되묻지 않는다
+    if not found:   # 개정 항목이 아님 : 판본 '해당 없음'(정답 표기). 되묻지 않는다
         chosen, _, _ = _pick(question, dates, GENERAL_ROLES)
         v = version_of(chosen["date"], versions) if chosen else None
         if chosen and v is None:

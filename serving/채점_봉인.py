@@ -1,11 +1,11 @@
 # 봉인 50 채점기 (봉인 채팅에서 실행. CPU만, 몇 초)
-# 사용: python 채점_봉인.py <봉인정답.csv> <results_SEAL_V?.jsonl> <판본_A규칙_SEAL_V?.jsonl> [봉인문항_50.jsonl]
+# 사용: python 채점_봉인.py <봉인정답.csv> <results_SEAL_V?.jsonl> <판본_규칙_SEAL_V?.jsonl> [봉인문항_50.jsonl]
 #   정답 CSV에서 쓰는 열: 문항번호, 정답_상태(또는 상태), 적용_판본(또는 판본). 질문 열이 없으면 4번째 인자의 질문 파일로 R3를 계산
 # 지표
 #   상태      : 상태만 정답
 #   주지표    : 상태와 적용_판본이 둘 다 정답
 #   주지표+R3 : R3(누락이 합의·동의뿐인 '추가 확인'을 아직 안 한 일이면 '사전 합의 필요'로) 적용 후 주지표
-#   규칙이 맞은 문항만 : A 판본 규칙이 정답 판본과 같은 문항에서의 주지표+R3 (모델 실력과 규칙 실력을 나눠 보기 위해)
+#   규칙이 맞은 문항만 : 판본 규칙이 정답 판본과 같은 문항에서의 주지표+R3 (모델 실력과 규칙 실력을 나눠 보기 위해)
 import csv, json, re, sys, collections
 
 gold_path, res_path, ver_path = sys.argv[1:4]
@@ -32,7 +32,7 @@ for line in open(res_path, encoding="utf-8"):
     if r.get("오류") is None:
         rows[r["모델ID"]][r["문항번호"]] = r
 rule_ok = {q for q in G if RULE.get(q) == col(G[q], "적용_판본", "판본")}
-print(f"정답 {len(G)}문항 · A 판본 규칙이 정답과 같은 문항 {len(rule_ok)}개")
+print(f"정답 {len(G)}문항 · 판본 규칙이 정답과 같은 문항 {len(rule_ok)}개")
 print("| 모델 | 형식OK | 상태 | 주지표 | 주지표+R3 | 규칙이 맞은 문항만 주지표+R3 | 평균초 |")
 print("|---|---|---|---|---|---|---|")
 for m, rs in sorted(rows.items()):

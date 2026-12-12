@@ -5,7 +5,7 @@
 공개 평가셋에는 질문 하나에 잡담 문단이 수십 개 섞인 글(최대 약 8천 자)이 있다.
 그대로 BM25 · 임베딩에 넣으면 잡담 낱말이 점수를 흐린다.
 - 모든 질문 : NFKC 정규화(２０２６ → 2026), 이모지 · ㅋㅎㅠ 반복 제거
-- LONG 자 넘고 3문장 이상인 질문 : 문장마다 점수(숫자 · 날짜 / 규약 용어가 있는 질문 문장 / 용어 2개 + 표 60 색인어가 있는 서술)로 사건 문장만 남긴다 (11.19 C 3-3, 잡음 세트 c로만 확인).
+- LONG 자 넘고 3문장 이상인 질문 : 문장마다 점수(숫자 · 날짜 / 규약 용어가 있는 질문 문장 / 용어 2개 + 표 60 색인어가 있는 서술)로 사건 문장만 남긴다 (잡음 세트 c로만 확인).
   규약 용어는 규약집의 장 · 조항 · 표 제목과 표 행 이름에서 자동으로 뽑는다(문서마다, V3도 그대로).
 모델에 넣는 원문은 바꾸지 않는다. 검색 · 판본 판정에만 쓴다.
 """
@@ -117,12 +117,12 @@ def _off_topic_question(s: str, lex: frozenset[str], idx: frozenset[str]) -> boo
 
 
 def clean_query(text: str, data_dir: str | Path | None = None) -> str:
-    """검색 · 판본 판정용 질문. 짧은 질문은 정규화만 한다 (모델에는 원문을 준다, 팀 결정 4).
+    """검색 · 판본 판정용 질문. 짧은 질문은 정규화만 한다 (모델에는 원문을 준다).
     긴 글 : 문단(빈 줄로 나뉜 덩어리)마다 사건 문장이 하나라도 있으면 그 문단을 남기고(두 번째 질문은 뺌),
     사건 문장이 없는 문단은 버린다. 문단 구분이 없으면 문장 단위로 같은 기준을 쓴다."""
     t = normalize(text)
     sents = [s.strip() for s in SENT.split(t) if s.strip()]
-    if data_dir is None:   # 폴더를 안 주면 RAG_DOC(없으면 V2) (C의 eval_version.py처럼 clean_query(질문)만 불러도 검색과 같은 결과)
+    if data_dir is None:   # 폴더를 안 주면 RAG_DOC(없으면 V2) (eval_version.py처럼 clean_query(질문)만 불러도 검색과 같은 결과)
         import os
         from .common import ROOT
         data_dir = ROOT / "data" / os.environ.get("RAG_DOC", "V2")

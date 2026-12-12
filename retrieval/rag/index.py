@@ -1,4 +1,4 @@
-"""A-4 : 색인 만들기. 키워드(BM25)는 검색할 때 바로 만들고, 여기서는 의미 검색용 벡터만 만든다.
+"""색인 만들기. 키워드(BM25)는 검색할 때 바로 만들고, 여기서는 의미 검색용 벡터만 만든다.
 
     python -m rag.index --doc V2                       # 벡터 없이 (BM25만)
     python -m rag.index --doc V2 --embed BAAI/bge-m3   # RunPod · 코랩 GPU 에서

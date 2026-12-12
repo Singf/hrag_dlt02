@@ -1,4 +1,4 @@
-# 공개 100 채점기 (CPU만, 몇 초). B의 채점.py는 상태·판본만 보므로, 공개 100의 여러 유형을 따로 채점한다.
+# 공개 100 채점기 (CPU만, 몇 초). 채점.py는 상태·판본만 보므로, 공개 100의 여러 유형을 따로 채점한다.
 # 사용: python 채점_PUB.py
 #   results/results_PUB_V2.jsonl 은 data/공개정답_V2_PUB100.csv 로, results_PUB_V3.jsonl 은 V3 정답지로 채점한다.
 # 채점 항목

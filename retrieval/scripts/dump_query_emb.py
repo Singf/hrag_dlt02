@@ -3,7 +3,7 @@
     python -m scripts.dump_query_emb --questions <개발문항_150.jsonl> <잡음문항_90.jsonl> ...
 
 로컬(torch를 못 쓰는 PC)에서도 emb.npy + qemb.npz 만 있으면 BM25 + bge-m3 검색을 그대로 재현해
-검색 개선을 시험할 수 있다. 공개 100 파일은 넣지 않는다(동결 전 검색 결과를 보지 않는다는 팀 결정).
+검색 개선을 시험할 수 있다. 공개 100 파일은 넣지 않는다(동결 전 검색 결과를 보지 않는다는 평가 원칙).
 """
 from __future__ import annotations
 

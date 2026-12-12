@@ -1,4 +1,4 @@
-"""A-7 : 두 판본 문서의 차이 (조항 · 표 행) + 같은 질문의 판정 차이.
+"""두 판본 문서의 차이 (조항 · 표 행) + 같은 질문의 판정 차이.
 
     python -m scripts.diff_versions --old V2 --new V3
     python -m scripts.diff_versions --old V2 --new V3 --questions eval/questions_seed.jsonl
@@ -7,7 +7,7 @@
   조항   : '제23조' · '부칙 제3조' 번호로 맞춘다. 본문 글자가 다르면 '바뀜'(바뀐 부분만 보여 줌)
   표 행  : 표 '제목'과 행 첫 칸으로 맞춘다(쪽이 밀려 표 번호가 바뀌어도 따라감). 칸 값이 다르면 '바뀜'
   질문   : 같은 질문을 두 문서로 retrieve → 적용 판본 · 상태 · 상위 쪽이 달라진 문항
-결과 : results/diff_<old>_<new>.md  (C에게 넘길 '개정 대응 질문' 재료)
+결과 : results/diff_<old>_<new>.md  (개정 대응 질문 작성용)
 """
 from __future__ import annotations
 

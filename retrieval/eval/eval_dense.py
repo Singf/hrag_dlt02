@@ -1,4 +1,4 @@
-"""BM25만 vs BM25 + bge-m3 : 필수 근거가 검색에 들어오는 비율 (C 지시 3-5, bge-m3 채택 근거). 모델 실행 없음.
+"""BM25만 vs BM25 + bge-m3 : 필수 근거가 검색에 들어오는 비율 (bge-m3 채택 근거). 모델 실행 없음.
 
     python -m eval.eval_dense --dev <개발정답_150.csv>        # 코랩 : 2절 색인(emb.npy)을 만든 뒤
 

@@ -1,9 +1,9 @@
-"""A가 보낸 검색 결과(retrieval_<이름>_V2.jsonl, 판정 메모 있는 판)를 노트북이 읽는 두 파일로 바꾼다.
+"""검색 결과(retrieval_<이름>_V2.jsonl, 판정 메모 있는 판)를 노트북이 읽는 두 파일로 바꾼다.
   1) T2 검색 결과: {문항번호, 조각[출처·쪽·본문·경로], 메모, 판본_예측}  → RETRIEVAL (메모 켬/끔은 USE_MEMO로)
   2) 판본 파일:   {문항번호, 판본, 규칙_표기, 항목, 기준일, 이유}       → VERSION_FILE
-A 파일의 messages는 쓰지 않는다(A 지시문이라 우리 형식과 다름).
-실행: python convert_a.py <A 검색결과.jsonl> <T2 출력.jsonl> <판본 출력.jsonl> [질문.jsonl]
-질문 파일을 주면 A가 쓴 질문 원문이 우리 질문 파일과 같은지 확인한다(다르면 검색을 다시 받아야 함).
+검색 결과의 messages는 실행기 입력 형식과 달라 사용하지 않는다.
+실행: python convert_retrieval.py <검색결과.jsonl> <T2 출력.jsonl> <판본 출력.jsonl> [질문.jsonl]
+질문 파일을 주면 검색에 사용한 질문이 입력 파일의 질문과 같은지 확인한다(다르면 검색을 다시 받아야 함).
 """
 import json
 import re

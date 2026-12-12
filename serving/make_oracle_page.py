@@ -1,7 +1,7 @@
-"""조항 단위 오라클(v2.1)을 A의 쪽 단위로 바꾼다 (O1p).
-- 근거 단위 → 그 단위가 있는 쪽. 본문·출처 표기는 make_t2 출력과 같게(A의 pages.jsonl 그대로)
-- 고정 쪽(A 설정 fixed_pages)은 T2처럼 맨 뒤. 58·59쪽은 뺀다(정답이 드러나는 표)
-실행: python make_oracle_page.py <v2.1 오라클.jsonl> <A 저장소 폴더> <출력.jsonl>
+"""조항 단위 오라클(v2.1)을 쪽 단위로 바꾼다 (O1p).
+- 근거 단위 → 그 단위가 있는 쪽. 본문·출처 표기는 make_t2 출력과 같게(pages.jsonl 그대로)
+- 고정 쪽(설정 fixed_pages)은 T2처럼 맨 뒤. 58·59쪽은 뺀다(정답이 드러나는 표)
+실행: python make_oracle_page.py <v2.1 오라클.jsonl> <retrieval 폴더> <출력.jsonl>
 """
 import json, re, sys
 

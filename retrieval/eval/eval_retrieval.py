@@ -1,4 +1,4 @@
-"""A-5 : 검색 품질 측정. 정답 근거(조항 · 표)가 있는 쪽이 검색 결과에 들어오는지 잰다.
+"""검색 품질 측정. 정답 근거(조항 · 표)가 있는 쪽이 검색 결과에 들어오는지 잰다.
 
     python -m eval.eval_retrieval --doc V2
     python -m eval.eval_retrieval --doc V2 --questions eval/questions_team.jsonl -k 5

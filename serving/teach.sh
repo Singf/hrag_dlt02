@@ -1,5 +1,5 @@
-# 교사 답 만들기: A의 학습 질문 검색 결과(V2판·V3판)를 받아 교사 모델로 답을 만든다. 출력은 원본 JSON 전체(C가 거름)
-# 사용: bash teach.sh <A의 retrieval_train860_V2_g32.jsonl> <A의 retrieval_train860_V3_g32.jsonl> [모델ID 저장소]
+# 교사 답 만들기: 학습 질문 검색 결과(V2판·V3판)를 받아 교사 모델로 답을 만든다. 출력은 원본 JSON 전체를 저장한 뒤 정답과 대조해 선별
+# 사용: bash teach.sh <retrieval_train860_V2_g32.jsonl> <retrieval_train860_V3_g32.jsonl> [모델ID 저장소]
 #   기본 교사: gemma4-31b-qat google/gemma-4-31B-it-qat-w4a16-ct
 # 결과: results/results_TEACHp3_860_V2.jsonl, results/results_TEACHp3_860_V3.jsonl  (끊겨도 다시 실행하면 이어서)
 cd "$(dirname "$0")"
@@ -8,7 +8,7 @@ M_DIR=/workspace/models
 for d in V2 V3; do
   f=$F2; [ $d = V3 ] && f=$F3
   python make_questions.py $f data/문항_train860_$d.jsonl || exit 1
-  python convert_a.py $f data/검색결과_train860_$d.jsonl data/판본_train860_$d.jsonl data/문항_train860_$d.jsonl || exit 1
+  python convert_retrieval.py $f data/검색결과_train860_$d.jsonl data/판본_train860_$d.jsonl data/문항_train860_$d.jsonl || exit 1
 done
 python -c "from huggingface_hub import snapshot_download as s; s('$REPO', local_dir='$M_DIR/$MID')" || { echo "모델 받기 실패"; exit 1; }
 for d in V2 V3; do

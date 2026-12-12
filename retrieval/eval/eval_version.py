@@ -4,7 +4,7 @@
     python -m eval.eval_version --doc V3 --questions eval/questions_version_v3.jsonl
 
 질문 한 줄 : {"id", "group", "question", "expect": {"item", "version", "basis_date", "also": {항목: 판본}}, "why"}
-  version     : "V1" | "V2" | ... | "추가 확인" | "규정 범위 밖" | "해당 없음"(개정 항목 아님, 팀 정답 표기)
+  version     : "V1" | "V2" | ... | "추가 확인" | "규정 범위 밖" | "해당 없음"(개정 항목 아님, 정답 표기)
                 "현행"(그 문서의 최신 판본)
   item        : 주 항목 이름, 개정 항목이 아니면 null
   also        : 한 질문에 항목이 여럿일 때 다른 항목의 판본

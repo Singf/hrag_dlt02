@@ -21,8 +21,8 @@ def load(p):
 
 qs = load("data/개발문항_150.jsonl")
 enc = m.Encoder()
-for doc, rf, vf in [("V2", "data/검색결과_T2_150.jsonl", "data/판본_A규칙_150.jsonl"),
-                    ("V3", "data/검색결과_T2v3_150.jsonl", "data/판본_A규칙v3_150.jsonl")]:
+for doc, rf, vf in [("V2", "data/검색결과_T2_150.jsonl", "data/판본_규칙_150.jsonl"),
+                    ("V3", "data/검색결과_T2v3_150.jsonl", "data/판본_규칙v3_150.jsonl")]:
     st, sv, s = load(rf), load(vf), m.load_searcher(doc, enc)
     pages = msgs = vers = 0
     bad = []

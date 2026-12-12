@@ -7,20 +7,20 @@
 | `p3_V2.txt`, `p3_V3.txt`, `예시_p3.json` | 지시문 p3(상태 3가지 정의(사전 합의 필요 · 추가 확인 · 공동 처리 불가) + 판정 절차 + 예시 2개) |
 | `options_v2.json`, `options_v3.json` | 출력 스키마의 선택지(상태, 판본, 개정 항목, 기준일 종류) |
 | `채점.py`, `score_cell.py` | 빠른 요약 채점, 유형별 표 · 혼동표 |
-| `convert_a.py`, `make_questions.py`, `make_t2.py`, `make_oracle_page.py`, `make_version.py` | A의 검색 결과를 실행기 입력으로 변환, 오라클 조건 만들기 |
+| `convert_retrieval.py`, `make_questions.py`, `make_t2.py`, `make_oracle_page.py`, `make_version.py` | 검색 결과를 실행기 입력으로 변환, 오라클 조건 만들기 |
 | `teach.sh`, `make_sft.py`, `train_lora.py`, `merge_lora.py` | 교사 답 생성 → 학습 데이터 → LoRA 학습 → 병합 |
 | `prune_layers.py` | 층 제거 초안(검증 전 중단, 근거는 `../docs/설계.md`) |
 | `to_submission.py` | 제출 CSV로 펼치기(R3 적용 포함) |
 | `모델비교_시각화.py` | 19개 모델 비교 그림 |
-| `공개_실행.sh`, `채점_PUB.py`, `봉인_실행.sh`, `채점_봉인.py`, `무규칙_봉인.sh` | 공개 100 · 봉인 50 실행과 채점, 판본 규칙을 끈 분석 실행(C). 질문 · 정답 파일은 저장소에 없음 |
+| `공개_실행.sh`, `채점_PUB.py`, `봉인_실행.sh`, `채점_봉인.py`, `무규칙_봉인.sh` | 공개 100 · 봉인 50 실행과 채점, 판본 규칙을 끈 분석 실행. 질문 · 정답 파일은 저장소에 없음 |
 | [실행표](실행표_1119.md) | 초기 실험 조합 및 입력 파일 기록 |
 
 ## 실행 환경과 입력
 
 Linux에서 vLLM으로 실행했다. 실험 당시 버전은 vLLM 0.34.0, PyTorch 2.14, Transformers 5.22다. 모델 폴더는 `/workspace/models/<모델ID>`다. 코드에 등록된 ID와 옵션은 [run_all.py](run_all.py)의 `MODELS`를 참고한다. 학습에는 PEFT가 필요하다.
 
-- `data/`에 팀 문항과 V2 정답, 판본 규칙의 예측이 있다. V3 정답은 [V3 폴더](../data/eval_sets/V3/)에 있다.
-- 검색 결과를 만들려면 [검색 모듈](../retrieval/)에서 판본별 규약 PDF를 추출하고 색인을 만든 뒤 `scripts.export_retrieval`을 실행한다. `convert_a.py`로 문항별 검색 결과를 실행기 형식으로 변환한다. 파일명은 [평가 실행 스크립트](평가_실행.sh)에 맞춘다.
+- `data/`에 평가 문항과 V2 정답, 판본 규칙의 예측이 있다. V3 정답은 [V3 폴더](../data/eval_sets/V3/)에 있다.
+- 검색 결과를 만들려면 [검색 모듈](../retrieval/)에서 판본별 규약 PDF를 추출하고 색인을 만든 뒤 `scripts.export_retrieval`을 실행한다. `convert_retrieval.py`로 문항별 검색 결과를 실행기 형식으로 변환한다. 파일명은 [평가 실행 스크립트](평가_실행.sh)에 맞춘다.
 - `run_all.ipynb`는 초기 p2 실험용이다. 최종 p3 실험은 `run_all.py`와 `p3_V2.txt` 또는 `p3_V3.txt`를 사용했다.
 - 개발 세트 결과는 저장소 루트에서 `python serving/채점.py --replay V3`로 다시 계산할 수 있다. [예측 데이터 설명](../results/)을 참고한다.
 

@@ -1,4 +1,4 @@
-"""A-7 : 새 판본 PDF(V3 등)를 설정에 넣는다. 먼저 rag.extract 로 뽑은 뒤 실행한다.
+"""새 판본 PDF(V3 등)를 설정에 넣는다. 먼저 rag.extract 로 뽑은 뒤 실행한다.
 
     python -m rag.extract --doc V3 --pdf pdf/rulebook_V3.pdf
     python -m scripts.add_version --doc V3 --pdf pdf/rulebook_V3.pdf            # 확인만 (설정 안 바꿈)
@@ -75,7 +75,7 @@ def main():
     print(f"[구조] 쪽 {len(pages)} · 표 행 {len(rows)} · 표 번호 = 쪽 번호 {same}/{with_t}쪽"
           f" · 머리말/꼬리말 남은 쪽 {leftover or '없음'} · 추출 경고 {len(bad)}건")
     if with_t and same < with_t:
-        warn.append(f"표 번호 ≠ 쪽 번호인 쪽이 {with_t - same}개 → 쪽 = 조각 가정(A-3) 확인 필요")
+        warn.append(f"표 번호 ≠ 쪽 번호인 쪽이 {with_t - same}개 → 쪽 = 조각 가정 확인 필요")
     if leftover:
         warn.append("머리말 · 꼬리말 형식이 바뀜 → rag/extract.py 의 HEADER_RE · FOOTER_RE 수정")
     for l in bad:

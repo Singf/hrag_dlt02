@@ -1,4 +1,4 @@
-"""(A) PDF 추출 시험 : 본문 · 표 · 쪽 번호가 살아 있는지 몇 쪽으로 눈과 자동 검사로 확인한다.
+"""PDF 추출 시험 : 본문 · 표 · 쪽 번호가 살아 있는지 몇 쪽으로 눈과 자동 검사로 확인한다.
 
     python -m scripts.check_extract --doc V2                  # 기본 : 17 · 41 · 54쪽
     python -m scripts.check_extract --doc V2 --pages 3 17 59
