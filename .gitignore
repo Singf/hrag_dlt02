@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+/regulations/
+/retrieval/data/
+/retrieval/pdf/
+/data/retrieval_V3/
+/serving/data/검색결과*
+/serving/results/
+/results/model_outputs/server_logs/
+*.log
+*.safetensors
+*.pdf
+*.docx
